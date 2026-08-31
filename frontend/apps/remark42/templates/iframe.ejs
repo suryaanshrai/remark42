@@ -6,6 +6,20 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Comments</title>
     <base target="_blank" />
+    <!--
+      The widget renders inside an iframe on its own origin, so it does not
+      inherit the host page's webfonts and has to load them itself. These are
+      the three faces suryaansh.dev uses: Instrument Serif for commenter names,
+      Space Grotesk for body copy, JetBrains Mono for timestamps and actions.
+      Every rule that uses them declares a real fallback stack, so a blocked or
+      slow font request degrades to system-ui rather than to nothing.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap"
+    />
     <script>
       if (window.location.search === '?selfClose') {
         window.close();

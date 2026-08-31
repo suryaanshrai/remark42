@@ -1,75 +1,119 @@
+/*
+ * Palette retinted for suryaansh.dev.
+ *
+ * Upstream remark42 ships a teal accent on neutral grey. The site it embeds in
+ * is an "aged notebook": warm paper and brown ink with a maroon accent in light
+ * mode, near-black violet with a lilac accent in dark mode. Stock teal-on-white
+ * read as a third-party widget bolted onto the page rather than part of it.
+ *
+ * Two families live here and both had to move:
+ *   - the numbered --colorN scale, which serves BOTH themes (components pick
+ *     the dark end via their _theme_dark class and the light end via
+ *     _theme_light), so its dark neutrals are violet-black and its light
+ *     neutrals are paper;
+ *   - the named variables, which newer components use directly and which the
+ *     `:root .dark` block below overrides per theme.
+ *
+ * Source tokens (quartz.config.yaml on the site):
+ *   light  bg #ece1c8 · ink #2b2013 · muted #7d6f52 · faint #6b5c45
+ *          accent #7a2f24 · accent2 #3f6b64 · line rgba(43,32,19,.16)
+ *   dark   bg #08060e · ink #efeaf7 · muted #6b6383 · faint #a79dbe
+ *          accent #b58cf0 · accent2 #56c4d8 · line rgba(196,178,235,.14)
+ */
+
 :root {
-  --color0: #0f172a;
-  --color8: #262626;
-  --color22: #2d2d2c;
-  --color24: #313133;
-  --color7: #333;
-  --color23: #393734;
-  --color18: #383838;
-  --color19: #404040;
-  --color36: #575757;
-  --color34: #555;
-  --color37: #586069;
-  --color14: #6a6a6a;
-  --color10: #777;
-  --color13: #888;
-  --color11: #969696;
-  --color32: #a6a6a6;
-  --color1: #aaa;
-  --color35: #d1d5db;
-  --color20: #ddd;
-  --color46: rgba(27, 31, 35, 0.15);
-  --color45: rgba(0, 0, 0, 0.1);
-  --color41: #efefef;
-  --color5: #eee;
-  --color44: rgba(255, 255, 255, 0.3);
-  --color6: #fff;
-  --color3: #e2efef;
-  --color4: #edf6f7;
-  --color16: #e2e8f0;
-  --color31: #cbd5e1;
-  --color21: #f1f5f9;
-  --color29: #0e7e9d;
-  --color9: #0aa;
-  --color15: #099;
-  --color33: #06c5c5;
-  --color40: #9cdddb;
-  --color43: #b7dddd;
-  --color42: #c6efef;
-  --color48: rgba(37, 156, 154, 0.6);
-  --color47: rgba(37, 156, 154, 0.4);
-  --color28: #672323;
-  --color25: #9a0000;
-  --color38: #ef0000;
-  --color27: #f98989;
-  --color26: #ffd7d7;
-  --color30: 204, 6, 6;
-  --color12: 37, 158, 6;
+  /* Ink and dark-end neutrals. These back the dark theme's surfaces and light
+     mode's primary text, so the deepest steps are pulled toward the site's
+     violet-black ground and the mid steps toward its warm brown. */
+  --color0: #2b2013;
+  --color8: #12101c;
+  --color22: #17141f;
+  --color24: #1a1726;
+  --color7: #241d14;
+  --color23: #1e1a29;
+  --color18: #1c1826;
+  --color19: #231f30;
+  --color36: #2e2a3d;
+  --color34: #3a3348;
+  --color37: #6b5c45;
+  --color14: #6b6383;
+  --color10: #7d6f52;
+  --color13: #877a5e;
+  --color11: #97886b;
+  --color32: #a79dbe;
+  --color1: #97886b;
+
+  /* Light-end neutrals: paper tints rather than cool greys. */
+  --color35: #d6cdb8;
+  --color20: #ddd3bd;
+  --color46: rgba(43, 32, 19, 0.15);
+  --color45: rgba(43, 32, 19, 0.1);
+  --color41: #e8dcc2;
+  --color5: #e6dabf;
+  --color44: rgba(236, 225, 200, 0.3);
+  --color6: #ece1c8;
+
+  /* Accent family — was teal (#0aa and friends), now the site's maroon.
+     --color9 is the link colour and --color33 its hover. */
+  --color3: #e0d3b6;
+  --color4: #e6dabf;
+  --color16: #d6cdb8;
+  --color31: #c9bfa5;
+  --color21: #e8dcc2;
+  --color29: #5c2019;
+  --color9: #7a2f24;
+  --color15: #6a281f;
+  --color33: #9a3c2d;
+  --color40: #c9a49b;
+  --color43: #d8bcb4;
+  --color42: #e4d0ca;
+  --color48: rgba(122, 47, 36, 0.6);
+  --color47: rgba(122, 47, 36, 0.4);
+
+  /* Semantic red, warmed so it sits on paper without reading as pink. */
+  --color28: #5c2019;
+  --color25: #8f2f20;
+  --color38: #c0392b;
+  --color27: #d98b7e;
+  --color26: #f0d9d2;
+  --color30: 176, 58, 42;
+
+  /* Semantic green — the hue the site already uses for its status pulse. */
+  --color12: 45, 138, 92;
 
   /* code-highlight */
-  --chroma-bg: rgba(0, 0, 0, 0.05);
-  --chroma-base: #586e75;
-  --chroma-c: #7d7d7d;
-  --chroma-01: #589000;
-  --chroma-02: #cb4b16;
-  --chroma-03: #268bd2;
-  --chroma-04: #2aa198;
-  --chroma-05: #859900;
-  --chroma-06: #d33682;
-  --chroma-07: #00aee2;
+  --chroma-bg: rgba(43, 32, 19, 0.05);
+  --chroma-base: #6b5c45;
+  --chroma-c: #97886b;
+  --chroma-01: #3f6b64;
+  --chroma-02: #9a3c2d;
+  --chroma-03: #4a6f8a;
+  --chroma-04: #3f6b64;
+  --chroma-05: #6b7a3f;
+  --chroma-06: #8a4a6b;
+  --chroma-07: #3f6b64;
+
+  /* Type roles. These must be declared here rather than in global.css: both
+     postcss (webpack.config.js CUSTOM_PROPERTIES_PATH) and stylelint's
+     csstools/value-no-unknown-custom-properties rule resolve every var()
+     against this file, so a token declared anywhere else fails lint. Each
+     stack carries a real fallback so a blocked webfont degrades gracefully. */
+  --font-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Instrument Serif', georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, sfmono-regular, menlo, monospace;
 
   /* Named variables */
-  --primary-color: 0, 170, 170;
-  --primary-brighter-color: 0, 153, 153;
-  --primary-darker-color: 0, 102, 102;
-  --primary-text-color: 38, 38, 38;
-  --secondary-text-color: 100, 116, 139;
-  --secondary-darker-text-color: 150, 150, 150;
-  --primary-background-color: 255, 255, 255;
-  --black-color: 0, 0, 0;
-  --white-color: 255, 255, 255;
-  --error-color: #b91c1c;
-  --error-background: #ff466f2b;
+  --primary-color: 122, 47, 36;
+  --primary-brighter-color: 154, 60, 45;
+  --primary-darker-color: 92, 32, 25;
+  --primary-text-color: 43, 32, 19;
+  --secondary-text-color: 107, 92, 69;
+  --secondary-darker-text-color: 125, 111, 82;
+  --primary-background-color: 236, 225, 200;
+  --black-color: 43, 32, 19;
+  --white-color: 236, 225, 200;
+  --error-color: #8f2f20;
+  --error-background: rgba(143, 47, 32, 0.14);
   --line-color: var(--color16);
   --line-brighter-color: var(--color31);
   --text-color: var(--black-color);
@@ -77,13 +121,41 @@
 }
 
 :root .dark {
+  /* The accent flips from maroon to the dark theme's lilac, and the secondary
+     accent (cyan) takes the role maroon's darker step played in light mode. */
+  --color9: #b58cf0;
+  --color15: #a87ee8;
+  --color33: #c9a8f5;
+  --color29: #56c4d8;
+  --color48: rgba(181, 140, 240, 0.6);
+  --color47: rgba(181, 140, 240, 0.4);
+  --color46: rgba(196, 178, 235, 0.15);
+  --color45: rgba(0, 0, 0, 0.25);
   --line-color: var(--color36);
-  --primary-color: 0, 153, 153;
-  --primary-brighter-color: 0, 170, 170;
-  --primary-text-color: 241, 245, 249;
-  --primary-background-color: 38, 38, 38;
-  --secondary-text-color: 209, 213, 219;
-  --error-color: #ffa0a0;
-  --line-brighter-color: var(--color11);
+  --line-brighter-color: var(--color34);
+  --primary-color: 181, 140, 240;
+  --primary-brighter-color: 201, 168, 245;
+  --primary-darker-color: 154, 111, 219;
+  --primary-text-color: 239, 234, 247;
+  --primary-background-color: 8, 6, 14;
+  --secondary-text-color: 167, 157, 190;
+  --secondary-darker-text-color: 107, 99, 131;
+  --error-color: #f09a9a;
+  --error-background: rgba(240, 154, 154, 0.16);
+
+  /* `--white-color` means "the light end of this theme", not literal white:
+     --text-color resolves through it, so on the dark ground it has to be the
+     lilac ink rather than the paper tint the light theme uses. */
+  --white-color: 239, 234, 247;
   --text-color: var(--white-color);
+  --chroma-bg: rgba(196, 178, 235, 0.06);
+  --chroma-base: #a79dbe;
+  --chroma-c: #6b6383;
+  --chroma-01: #56c4d8;
+  --chroma-02: #b58cf0;
+  --chroma-03: #7aa2d8;
+  --chroma-04: #56c4d8;
+  --chroma-05: #9ccf7a;
+  --chroma-06: #d88cc4;
+  --chroma-07: #56c4d8;
 }

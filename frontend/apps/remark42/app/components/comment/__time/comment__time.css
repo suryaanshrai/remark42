@@ -4,6 +4,15 @@
   vertical-align: middle;
   text-decoration: none;
 
+  /* Chrome type on the site: small, tracked-out, uppercase mono. Tabular
+     figures stop timestamps jittering against each other down the thread. */
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--secondary-darker-text-color));
+
   &:first-child {
     margin-left: 0;
   }

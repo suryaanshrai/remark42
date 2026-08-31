@@ -1,6 +1,11 @@
 .comment__username {
   vertical-align: middle;
-  font-weight: 700;
+
+  /* The site sets names in its display serif at a regular weight rather than a
+     bold sans; 700 on Instrument Serif is heavier than the face is drawn for. */
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.16em;
   text-decoration: none;
 
   &:hover {
