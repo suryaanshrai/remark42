@@ -15,7 +15,10 @@
   }
 
   & .comment__avatar {
+    /* This state's own 28px left padding (not the base 54px), so the pull-back
+       that lands the avatar in the gutter is different here too. */
     top: 0;
+    left: -28px;
     width: 20px;
     height: 20px;
     opacity: 0.6;

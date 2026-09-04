@@ -23,10 +23,12 @@
 .comment__avatar {
   /* .comment__info (its parent) is itself `position: relative` — that's what
      CommentVotes' own absolute positioning anchors to — so this positions
-     against .comment__info's box, which already starts exactly where visually
-     wanted (right after .comment's top/left padding). top: 0, not 22px. */
+     against .comment__info's box, not .comment's. That box already starts
+     inset by .comment's own 54px left padding, so `left: 0` here would land
+     the avatar ON TOP of the text column instead of in the gutter before it;
+     pulling back by that same 54px is what actually reaches the gutter. */
   position: absolute;
-  left: 0;
+  left: -54px;
   top: 0;
   width: 38px;
   height: 38px;
