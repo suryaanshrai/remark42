@@ -25,28 +25,38 @@
   left: 0;
   min-width: 240px;
   padding: 16px;
-  background-color: rgb(var(--primary-background-color));
-  box-shadow: 0 10px 15px rgba(var(--black-color), 0.1), 0 -1px 6px rgba(var(--black-color), 0.05);
-  border-radius: 6px;
-}
 
-/* The header's pill instance sits at the right edge of the section; anchored
-   left the dropdown would hang off past the viewport edge. Also softened to
-   the site's hairline-card language rather than the two-layer drop shadow. */
-.dropdownRight {
-  left: auto;
-  right: 0;
-  box-shadow: none;
+  /* Frosted rather than a flat fill — the widget sits directly on the WebGL
+     nebula with no opaque backdrop, and this is the same panel treatment as
+     the sort dropdown (select.module.css `.list`), so the two read as one
+     visual language rather than two different floating-panel styles. */
+  background-color: var(--panel-scrim);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--line-color);
   border-radius: 14px;
 }
 
+/* The header's pill instance sits at the right edge of the section; anchored
+   left the dropdown would hang off past the viewport edge. */
+.dropdownRight {
+  left: auto;
+  right: 0;
+}
+
 .title {
   margin: 0 0 12px;
-  font-size: 12px;
+
+  /* Same mono micro-caps chrome as the rest of the widget's small labels
+     (sort control, timestamps), so "USE SOCIAL NETWORK" / "EMAIL" read as
+     quiet section labels rather than shouting at 12px bold uppercase. Also
+     fixes a doubled `rgb(rgb(...))` that silently fell back to inherited
+     text colour. */
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  font-weight: bold;
-  color: rgb(rgb(var(--secondary-text-color)));
+  color: rgb(var(--secondary-darker-text-color));
   text-align: center;
 }
 
@@ -74,16 +84,16 @@
     margin: auto;
     padding: 0 12px;
     content: attr(title);
-    font-size: 12px;
-    color: rgb(var(--secondary-text-color));
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    color: rgb(var(--secondary-darker-text-color));
     text-transform: uppercase;
-    background-color: rgb(var(--white-color));
-  }
-}
 
-:global(.dark) .divider {
-  &::after {
-    background-color: var(--color8);
+    /* Matches the dropdown's own frosted ground (.dropdown above), not a
+       flat white/near-black fill — the old solid rect cut a visible hard
+       edge through the panel now that the panel itself is translucent. */
+    background-color: var(--panel-scrim);
   }
 }
 
@@ -190,13 +200,6 @@
   height: 0;
   width: 0;
   opacity: 0;
-}
-
-.submit {
-  width: 100%;
-  height: 36px;
-  padding: 0 20px;
-  font-size: 16px;
 }
 
 .error {

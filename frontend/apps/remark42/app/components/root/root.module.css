@@ -1,14 +1,35 @@
 .sortPicker {
+  /* This wrapping div is a plain block sibling (its parent is a Fragment,
+     not a flex row), so it spans the full width by default. `fit-content` +
+     `margin-left: auto` is what right-aligns it as a chip rather than
+     painting the chip's background across that full width. */
   display: flex;
   align-items: center;
   gap: 6px;
-  justify-content: flex-end;
+  width: fit-content;
   margin-top: 24px;
+  margin-left: auto;
+  padding: 6px 10px;
   font-family: var(--font-mono);
   font-size: 9.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgb(var(--secondary-darker-text-color));
+
+  /* --secondary-text-color, not the dimmer --secondary-darker-text-color:
+     this section sits directly over the WebGL nebula with no card behind it,
+     and the darker step drops below legible contrast on the dark theme's
+     lighter cloud passes. */
+  color: rgb(var(--secondary-text-color));
+
+  /* A frosted chip rather than bare text on the nebula: "Sort by ..." was
+     losing all contrast whenever a bright cloud drifted behind it in dark
+     mode, since this section has no opaque backdrop of its own. Matches the
+     dropdown panel it opens (select.module.css `.list`) so the trigger and
+     its panel read as one control. */
+  background-color: var(--panel-scrim);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line-color);
+  border-radius: 999px;
 }
 
 .moreComments {
@@ -49,5 +70,11 @@
   font-size: 0.8rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgb(var(--secondary-darker-text-color));
+
+  /* --secondary-text-color, not the dimmer --secondary-darker-text-color:
+     this section sits directly over the WebGL nebula with no card behind it,
+     and the darker step drops below legible contrast on the dark theme's
+     lighter cloud passes (see custom.scss `.remark42`, which is transparent
+     by design). */
+  color: rgb(var(--secondary-text-color));
 }

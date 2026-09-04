@@ -1,4 +1,9 @@
 .comment-form__control-panel {
-  height: 30px;
-  background-color: var(--color5);
+  /* The flattened form (comment-form.css) is a plain hairline card now, not
+     a bordered frame — this bar used to be a separate filled strip glued to
+     its top edge, which was one of the last places still reading as stock
+     remark42 rather than part of the same card. */
+  height: auto;
+  padding: 8px 10px 4px;
+  background-color: transparent;
 }

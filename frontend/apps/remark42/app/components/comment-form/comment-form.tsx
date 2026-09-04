@@ -480,7 +480,7 @@ export class CommentForm extends Component<Props, State> {
         <div className="comment-form__actions">
           {user ? (
             <>
-              <div>
+              <div className="comment-form__buttons">
                 {!isSimpleView && (
                   <Button
                     kind="secondary"

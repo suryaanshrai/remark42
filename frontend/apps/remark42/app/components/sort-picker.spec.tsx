@@ -11,10 +11,11 @@ const defaultState = { comments: {} as StoreState['comments'], hiddenUsers: {} }
 
 describe('<SortPicker />', () => {
   it('should render sort picker with options', () => {
-    const { container, queryAllByText, queryByText } = render(<SortPicker />, defaultState);
+    const { container, queryByText } = render(<SortPicker />, defaultState);
 
-    expect(container.querySelectorAll('option')).toHaveLength(8);
-    expect(queryAllByText('Best')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button'));
+
+    expect(container.querySelectorAll('[role="option"]')).toHaveLength(8);
     expect(queryByText('Sort by')).toBeInTheDocument();
   });
 
@@ -24,23 +25,22 @@ describe('<SortPicker />', () => {
     expect(container.querySelector('.sort-picker')).toBeInTheDocument();
   });
 
-  it('should render selected element', () => {
+  it('should render the selected item on the trigger', () => {
     render(<SortPicker />, { comments: { sort: '-active' } as StoreState['comments'] });
-    expect(screen.getAllByText<HTMLOptionElement>('Recently updated')[1].selected).toBeTruthy();
+    expect(screen.getByRole('button')).toHaveTextContent('Recently updated');
   });
 
-  it('should change selected store', async () => {
+  it('should dispatch the picked sort value', async () => {
     const nextOption = '-controversy';
     const updateSorting = jest.spyOn(commentsActions, 'updateSorting');
-    const { container } = render(<SortPicker />, defaultState);
-    const select = container.querySelector('select') as HTMLSelectElement;
+    render(<SortPicker />, defaultState);
 
-    expect(select).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button'));
+    fireEvent.click(screen.getByText('Most controversial'));
 
-    fireEvent.change(select, { target: { value: nextOption } });
-
+    // The mock store records dispatched actions but doesn't run them through
+    // real reducers, so this checks the dispatch itself rather than a
+    // resulting re-render of the trigger's label.
     await waitFor(() => expect(updateSorting).toHaveBeenCalledWith(nextOption));
-
-    expect(container.querySelector<HTMLOptionElement>(`[value="${nextOption}"]`)?.selected).toBeTruthy();
   });
 });

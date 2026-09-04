@@ -94,31 +94,40 @@ export class MarkdownToolbar extends Component<Props> {
     const orderedListLabel = intl.formatMessage(messages.orderedList);
     const attachImageLabel = intl.formatMessage(messages.attachImage);
 
+    // `data-tooltip` rather than `title`: a native `title` attribute opens
+    // the browser's own OS tooltip, which then shows up *alongside* the
+    // styled one drawn from `data-tooltip` below (comment-form__toolbar-item
+    // ::after/::before) — two tooltips stacked on top of each other.
+    // `aria-label` keeps the accessible name without triggering that.
     return (
       <markdown-toolbar className="comment-form__toolbar" for={props.textareaId}>
         <div className="comment-form__toolbar-group">
-          <md-header className="comment-form__toolbar-item" title={headerLabel} aria-label={headerLabel}>
+          <md-header className="comment-form__toolbar-item" data-tooltip={headerLabel} aria-label={headerLabel}>
             <HeaderIcon />
           </md-header>
-          <md-bold className="comment-form__toolbar-item" title={boldLabel} aria-label={boldLabel}>
+          <md-bold className="comment-form__toolbar-item" data-tooltip={boldLabel} aria-label={boldLabel}>
             <BoldIcon />
           </md-bold>
-          <md-italic className="comment-form__toolbar-item" title={italicLabel} aria-label={italicLabel}>
+          <md-italic className="comment-form__toolbar-item" data-tooltip={italicLabel} aria-label={italicLabel}>
             <ItalicIcon />
           </md-italic>
         </div>
         <div className="comment-form__toolbar-group">
-          <md-quote className="comment-form__toolbar-item" title={quoteLabel} aria-label={quoteLabel}>
+          <md-quote className="comment-form__toolbar-item" data-tooltip={quoteLabel} aria-label={quoteLabel}>
             <QuoteIcon />
           </md-quote>
-          <md-code className="comment-form__toolbar-item" title={codeLabel} aria-label={codeLabel}>
+          <md-code className="comment-form__toolbar-item" data-tooltip={codeLabel} aria-label={codeLabel}>
             <CodeIcon />
           </md-code>
-          <md-link className="comment-form__toolbar-item" title={linkLabel} aria-label={linkLabel}>
+          <md-link className="comment-form__toolbar-item" data-tooltip={linkLabel} aria-label={linkLabel}>
             <LinkIcon />
           </md-link>
           {this.props.allowUpload ? (
-            <label className="comment-form__toolbar-item" title={attachImageLabel} aria-label={attachImageLabel}>
+            <label
+              className="comment-form__toolbar-item"
+              data-tooltip={attachImageLabel}
+              aria-label={attachImageLabel}
+            >
               <input multiple className="comment-form__toolbar-file-input" type="file" onChange={this.uploadImages} />
               <ImageIcon />
             </label>
@@ -127,14 +136,14 @@ export class MarkdownToolbar extends Component<Props> {
         <div className="comment-form__toolbar-group">
           <md-unordered-list
             className="comment-form__toolbar-item"
-            title={unorderedListLabel}
+            data-tooltip={unorderedListLabel}
             aria-label={unorderedListLabel}
           >
             <UnorderedListIcon />
           </md-unordered-list>
           <md-ordered-list
             className="comment-form__toolbar-item"
-            title={orderedListLabel}
+            data-tooltip={orderedListLabel}
             aria-label={orderedListLabel}
           >
             <OrderedListIcon />

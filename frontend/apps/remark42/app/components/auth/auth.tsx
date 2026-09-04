@@ -198,7 +198,7 @@ export function Auth({ pill, label }: Props) {
   const formFooterJSX = (
     <>
       {errorMessage && <div className={clsx('auth-error', styles.error)}>{errorMessage}</div>}
-      <Button className="auth-submit" type="submit" disabled={isLoading}>
+      <Button className="auth-submit" kind="filled" type="submit" disabled={isLoading}>
         {isLoading ? <Spinner /> : intl.formatMessage(messages.submit)}
       </Button>
     </>

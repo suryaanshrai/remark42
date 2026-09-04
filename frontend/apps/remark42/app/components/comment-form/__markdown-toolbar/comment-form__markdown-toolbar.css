@@ -1,6 +1,7 @@
 .comment-form__toolbar {
-  display: block;
-  float: right;
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .comment-form__toolbar-file-input {
@@ -12,19 +13,84 @@
 }
 
 .comment-form__toolbar-item {
+  position: relative;
   background: none;
   border: 0;
+  border-radius: 6px;
   color: var(--color37);
   display: flex;
-  float: left;
-  height: 24px;
-  width: 24px;
+  height: 26px;
+  width: 26px;
   justify-content: center;
   align-items: center;
   cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
 
   &:hover {
+    background-color: var(--color45);
     color: var(--color9);
+  }
+
+  /* `data-tooltip` is drawn here rather than left as a native `title`, which
+     opens the browser's own unstyleable OS tooltip — the one place that
+     showed through in this widget. `::after` is the bubble, `::before` a
+     small triangle filling the gap so it reads as pointing at the icon. */
+  &::after,
+  &::before {
+    position: absolute;
+    left: 50%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease, transform 120ms ease;
+  }
+
+  &::after {
+    content: attr(data-tooltip);
+    bottom: calc(100% + 8px);
+    transform: translate(-50%, 4px);
+    padding: 4px 7px;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    background-color: rgb(var(--black-color));
+    color: rgb(var(--white-color));
+    border-radius: 6px;
+  }
+
+  &::before {
+    content: '';
+    bottom: 100%;
+    transform: translate(-50%, 4px);
+    border: 4px solid var(--transparent);
+    border-top-color: rgb(var(--black-color));
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    opacity: 1;
+    transform: translate(-50%, -4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comment-form__toolbar-item {
+    &::after,
+    &::before {
+      /* Static in its resting spot at all times — only opacity animates —
+         rather than also suppressing the hover-state transform override
+         below, which would leave the resting and revealed positions
+         mismatched (no motion, but a one-frame jump on reveal). */
+      transition: opacity 120ms ease;
+      transform: translate(-50%, 0);
+    }
   }
 }
 
@@ -34,10 +100,21 @@
 }
 
 .comment-form__toolbar-group {
-  display: inline-block;
-  margin-left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 8px;
+  margin-left: 8px;
+
+  /* A hairline divider between groups, not the old 20px margin gap — the
+     icons already group visually by proximity once they're this close
+     together, so the divider is what actually reads as "three groups"
+     rather than "nine icons with uneven spacing". */
+  border-left: 1px solid var(--line-color);
 }
 
 .comment-form__toolbar-group:first-child {
+  padding-left: 0;
   margin-left: 0;
+  border-left: 0;
 }

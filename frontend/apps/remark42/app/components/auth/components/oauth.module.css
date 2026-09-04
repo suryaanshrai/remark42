@@ -43,6 +43,22 @@
     border-color: var(--line-brighter-color);
     box-shadow: 0 0 0 2px var(--line-color);
   }
+
+  /* Each provider ships its own brand-colour icon (Google red, Discord
+     blurple, ...); four of those in a row read as a mismatched rainbow
+     against the site's otherwise near-monochrome ink-on-paper chrome.
+     Desaturating at rest keeps them recognisable by shape while letting the
+     row read as one control; full colour on hover/focus is what actually
+     confirms which provider you're about to pick. */
+  & img {
+    filter: grayscale(0.55) opacity(0.85);
+    transition: filter 160ms ease;
+  }
+
+  &:hover img,
+  &:focus img {
+    filter: none;
+  }
 }
 
 .name,

@@ -33,10 +33,8 @@ export function SortPicker() {
   const sort = useAppSelector((s: StoreState) => s.comments.sort) || items[0].value;
   const selected = itemsById[sort];
 
-  function handleSortChange(evt: Event) {
-    const { value } = evt.target as HTMLOptionElement;
-
-    if (!(value in itemsById)) {
+  function handleSortChange(value: string | number | undefined) {
+    if (typeof value !== 'string' || !(value in itemsById)) {
       return;
     }
 

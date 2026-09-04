@@ -1,7 +1,12 @@
 .comment-form__actions {
   display: flex;
   align-items: center;
-  padding-top: 12px;
+
+  /* Horizontal padding, not just vertical: this row is a direct child of
+     <form> with nothing above it supplying an inset (the textarea carries
+     its own via comment-form__field's own padding, but this row didn't), so
+     Preview/Send were sitting flush against the card's own border. */
+  padding: 12px 12px 10px;
   flex-wrap: wrap;
   justify-content: space-between;
   min-height: 30px;

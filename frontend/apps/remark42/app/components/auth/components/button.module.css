@@ -128,6 +128,36 @@
   }
 }
 
+/* The email/anonymous/telegram-token submit inside the sign-in dropdown: the
+   same mono-pill shape and type as the comment form's Send button
+   (button_size_large.css in components/button), but this is a separate
+   Button implementation (CSS-module based, not BEM), so it gets its own
+   equivalent class here rather than sharing one across the two. Filled,
+   unlike `.pill` above — that one is a call-to-action waiting to be clicked,
+   this is the actual submit inside a form already open. */
+.filled {
+  width: 100%;
+  border-color: transparent;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background-color: rgb(var(--primary-color));
+  color: rgb(var(--white-color));
+
+  &:hover {
+    background-color: rgb(var(--primary-brighter-color));
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
 :global(.dark) {
   & .button {
     border-color: rgba(var(--white-color), 0.1);
