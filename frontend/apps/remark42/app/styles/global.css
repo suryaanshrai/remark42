@@ -2,8 +2,49 @@
    because that file is the single source stylelint and postcss are both
    pointed at. Everything in the widget inherits the body face from here; the
    display and mono faces are applied at the two places that need them
-   (commenter names, and the timestamp/action chrome). The faces themselves are
-   loaded in templates/iframe.ejs. */
+   (commenter names, and the timestamp/action chrome).
+
+   The faces themselves are self-hosted (../fonts) rather than pulled from
+   Google Fonts in templates/iframe.ejs: remark42's own CSP
+   (backend/app/rest/api/rest.go) sends `style-src 'self' 'unsafe-inline';
+   font-src data:` with no env override, so a cross-origin stylesheet+font
+   request from fonts.googleapis.com/fonts.gstatic.com is blocked outright and
+   the widget silently falls back to system fonts. Space Grotesk and JetBrains
+   Mono ship as variable fonts, so one file per family covers the weights
+   used here via a font-weight range; Instrument Serif is static and needs a
+   separate file per style since it has no weight axis to speak of. */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../fonts/space-grotesk-variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/instrument-serif-normal-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/instrument-serif-italic-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-variable.woff2') format('woff2');
+}
+
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

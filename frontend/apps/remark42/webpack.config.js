@@ -197,7 +197,20 @@ module.exports = (_, { mode, analyze }) => {
     },
   };
 
-  const rules = [cssRule, cssModulesRule, urlRule];
+  const fontRule = {
+    test: /\.woff2?$/,
+    exclude: /node_modules/,
+    use: {
+      loader: 'url-loader',
+      options: {
+        name: '[name].[ext]',
+        publicPath: PUBLIC_PATH,
+        limit: false,
+      },
+    },
+  };
+
+  const rules = [cssRule, cssModulesRule, urlRule, fontRule];
 
   const devServer = {
     port: PORT,
