@@ -8,7 +8,15 @@
   transform: translate(-0.5em, 5px);
   min-width: 120px;
   max-width: 260px;
-  border: 2px solid var(--color15);
-  border-radius: 3px;
-  padding: 0 0 5px;
+
+  /* Same frosted hairline card as the sort dropdown (select.module.css
+     `.list`) and the sign-in panel (auth.module.css `.dropdown`), not the
+     old heavy 2px accent-coloured border — this is what the subscribe
+     popovers (RSS/email/Telegram) render into. Background is set per theme
+     just below rather than here, since this component already carries its
+     own explicit theme-file split. */
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line-color);
+  border-radius: 14px;
+  padding: 6px 0 10px;
 }

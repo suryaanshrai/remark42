@@ -11,7 +11,11 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-  color: rgb(var(--secondary-darker-text-color));
+
+  /* --secondary-text-color: the widget sits directly on the WebGL nebula
+     with no opaque backdrop, and the darker step drops below legible
+     contrast whenever a bright cloud drifts behind it in dark mode. */
+  color: rgb(var(--secondary-text-color));
 
   &:first-child {
     margin-left: 0;

@@ -1,8 +1,7 @@
 .comment-form__button {
-  margin-right: 8px;
+  /* Spacing between Preview and Send now comes from the wrapping
+     `.comment-form__buttons` flex row's `gap`, not per-button margins — the
+     old `&:last-child { margin-right: 20px }` left a trailing gap after Send
+     with nothing to its right to justify it. */
   align-self: flex-start;
-
-  &:last-child {
-    margin-right: 20px;
-  }
 }

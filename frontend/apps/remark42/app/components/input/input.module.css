@@ -3,13 +3,17 @@
   width: 100%;
   box-sizing: border-box;
   border: 1px solid var(--line-color);
-  border-radius: 4px;
+  border-radius: 10px;
   margin: 0;
-  padding: 0 8px;
+  padding: 0 10px;
   height: 36px;
   font-size: 16px;
   font-family: inherit;
-  background-color: rgb(var(--white-color));
+
+  /* A tint (theme-aware --color45), not a flat opaque white/near-black —
+     that flat fill was the one hard-edged rectangle inside an otherwise
+     translucent, hairline-bordered sign-in panel. */
+  background-color: var(--color45);
   color: var(--color7);
 
   &:hover {
@@ -28,8 +32,8 @@
   }
 
   &::placeholder {
-    color: var(--color11);
-    -webkit-text-fill-color: var(--color11);
+    color: rgb(var(--secondary-darker-text-color));
+    -webkit-text-fill-color: rgb(var(--secondary-darker-text-color));
   }
 }
 
@@ -48,16 +52,14 @@
 
 :global(.dark) {
   & .input {
-    background-color: var(--color22);
+    /* No background-color override here: --color45 above is already
+       theme-aware (custom-properties.css redefines it per theme), so the
+       tint stays correct without a second, redundant flat fill. */
     color: rgba(var(--white-color), 0.8);
 
     &:focus {
       border-color: var(--color15);
       box-shadow: 0 0 0 2px var(--color47);
-    }
-
-    &::placeholder {
-      color: rgba(var(--white-color), 0.2);
     }
   }
 

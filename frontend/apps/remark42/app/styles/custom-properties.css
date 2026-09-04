@@ -118,6 +118,15 @@
   --line-brighter-color: var(--color31);
   --text-color: var(--black-color);
   --transparent: transparent;
+
+  /* Frosted-panel ground for anything that floats over the widget's own
+     transparent background — the sort dropdown, the sign-in panel, the
+     subscribe popovers. The widget has no opaque backdrop of its own (it
+     sits directly on the host page's WebGL nebula), so a panel with no fill
+     at all can lose contrast entirely when a bright cloud drifts behind it;
+     this plus `backdrop-filter: blur()` keeps it legible without pinning it
+     to a flat colour that would look like a hard-edged card. */
+  --panel-scrim: rgba(236, 225, 200, 0.55);
 }
 
 :root .dark {
@@ -142,6 +151,7 @@
   --secondary-darker-text-color: 107, 99, 131;
   --error-color: #f09a9a;
   --error-background: rgba(240, 154, 154, 0.16);
+  --panel-scrim: rgba(8, 6, 14, 0.55);
 
   /* `--white-color` means "the light end of this theme", not literal white:
      --text-color resolves through it, so on the dark ground it has to be the

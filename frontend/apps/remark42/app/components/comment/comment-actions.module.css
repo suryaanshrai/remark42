@@ -9,7 +9,11 @@
   font-size: 9.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(var(--secondary-darker-text-color));
+
+  /* --secondary-text-color: the widget has no opaque backdrop of its own, and
+     the darker step drops below legible contrast over a bright nebula pass
+     in dark mode. */
+  color: rgb(var(--secondary-text-color));
 }
 
 .root > * + *,
@@ -36,7 +40,7 @@
 }
 
 .countdown {
-  color: rgb(var(--secondary-darker-text-color));
+  color: rgb(var(--secondary-text-color));
 }
 
 @media (hover: hover) {

@@ -108,7 +108,7 @@ export function CommentActions({
                 title={intl.formatMessage(messages.blockingPeriod)}
                 size="sm"
                 items={getBlockingDurations(intl)}
-                onChange={(evt) => onBlockUser(evt.currentTarget.value as BlockTTL)}
+                onChange={(value) => onBlockUser(value as BlockTTL)}
               />
             )}
           </>

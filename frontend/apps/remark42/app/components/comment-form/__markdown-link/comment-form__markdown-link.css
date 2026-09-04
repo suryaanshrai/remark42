@@ -1,4 +1,10 @@
 .comment-form__markdown-link {
   font-weight: 700;
   white-space: nowrap;
+  text-decoration: none;
+  color: var(--color9);
+
+  &:hover {
+    color: var(--color33);
+  }
 }

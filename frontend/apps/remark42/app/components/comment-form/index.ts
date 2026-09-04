@@ -2,6 +2,7 @@ import './comment-form.css';
 
 import './__actions/comment-form__actions.css';
 
+import './__buttons/comment-form__buttons.css';
 import './__button/comment-form__button.css';
 import './__button/_type/_preview/comment-form__button_type_preview.css';
 import './__button/_type/_send/comment-form__button_type_send.css';

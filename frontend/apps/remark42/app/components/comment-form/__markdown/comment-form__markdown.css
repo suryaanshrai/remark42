@@ -1,4 +1,11 @@
 .comment-form__markdown {
   margin-bottom: 5px;
-  font-size: 12px;
+
+  /* Same mono micro-caps chrome as the rest of the widget's small labels —
+     was 12px body text, the loudest off-design element in the action row. */
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--secondary-darker-text-color));
 }
