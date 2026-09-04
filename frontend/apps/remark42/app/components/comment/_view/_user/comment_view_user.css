@@ -1,4 +1,8 @@
 .comment_view_user {
+  /* No avatar column in this view (props.view === 'user' hides .comment__info
+     entirely), so the 54px column .comment reserves elsewhere doesn't apply. */
+  padding-left: 0;
+
   &.comment_collapsed {
     & .comment__text,
     & .comment__actions {

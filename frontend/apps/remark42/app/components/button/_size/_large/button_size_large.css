@@ -1,5 +1,12 @@
+/* Send / Preview / the telegram + email subscribe actions: the design's pill
+   language (outlined mono micro-label) rather than a stock filled button. */
 .button_size_large {
-  height: 36px;
-  padding: 0 12px;
-  font-size: 16px;
+  height: auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }

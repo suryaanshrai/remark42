@@ -104,6 +104,30 @@
   color: rgba(var(--primary-color), 0.9);
 }
 
+/* Header call-to-action ("SIGN IN TO COMMENT"): the outlined mono pill from
+   the design, not the filled accent button the in-form Auth instance uses. */
+.pill {
+  width: auto;
+  background-color: transparent;
+  border-color: var(--line-brighter-color);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--text-color));
+
+  &:hover {
+    background-color: var(--color45);
+  }
+
+  &.selected {
+    background-color: var(--color45);
+  }
+}
+
 :global(.dark) {
   & .button {
     border-color: rgba(var(--white-color), 0.1);

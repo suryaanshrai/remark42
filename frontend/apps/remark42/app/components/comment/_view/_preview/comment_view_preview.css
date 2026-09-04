@@ -3,7 +3,11 @@
   &.comment_theme_light,
   &.comment_theme_dark {
     font-size: 14px;
-    padding-bottom: 0;
+
+    /* This is the inline "quoted parent" snippet, not a row in the discussion
+       list — none of the row-card treatment (avatar column, top rule) applies. */
+    padding: 0;
+    border-top: none;
 
     & .comment__title {
       overflow: hidden;

@@ -1,6 +1,12 @@
 .comment {
   display: block;
-  padding: 12px 0 8px;
+  position: relative;
+
+  /* Design puts the avatar in its own left column (38px + 16px gap) with the
+     header row and body text both indented to sit in the column beside it,
+     rather than the avatar sitting inline within the header row. */
+  padding: 22px 0 22px 54px;
+  border-top: 1px solid var(--line-color);
   font-size: 16px;
   line-height: 1.4;
   transition: background 0.3s ease-in-out;
@@ -15,9 +21,16 @@
 }
 
 .comment__avatar {
-  width: 24px;
-  height: 24px;
-  margin-right: 8px;
+  /* .comment__info (its parent) is itself `position: relative` — that's what
+     CommentVotes' own absolute positioning anchors to — so this positions
+     against .comment__info's box, which already starts exactly where visually
+     wanted (right after .comment's top/left padding). top: 0, not 22px. */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 38px;
+  height: 38px;
+  margin-right: 0;
 }
 
 .comment_level_6 {

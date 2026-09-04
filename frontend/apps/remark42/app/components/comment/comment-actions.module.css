@@ -9,7 +9,7 @@
   font-size: 9.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(var(--primary-color));
+  color: rgb(var(--secondary-darker-text-color));
 }
 
 .root > * + *,

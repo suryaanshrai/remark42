@@ -1,9 +1,11 @@
 .comment-form_theme_dark {
-  border-color: var(--color7);
+  /* Hairline, not the old filled 6/12/12/12 frame — matches the design's
+     card language (thin border, generous radius) elsewhere in the widget. */
+  border-color: var(--line-color);
   background: var(--color8); /* try to fix textarea blinking in Safari */
 
   & .comment-form__actions {
-    background: var(--color7);
+    background: transparent;
   }
 
   & .comment-form__button_type_preview {
@@ -16,7 +18,7 @@
   }
 
   & .comment-form__error {
-    border-top: 8px solid var(--color7);
+    border-top: 1px solid var(--line-color);
     background: var(--color28);
     color: var(--color27);
   }
@@ -27,13 +29,13 @@
   }
 
   & .comment-form__preview {
-    border-color: var(--color8);
+    border-color: var(--line-color);
     background: var(--color8);
     color: var(--color20);
   }
 
   & .comment-form__preview-wrapper {
-    background: var(--color7);
+    background: transparent;
   }
 
   & .comment-form__toolbar-item {
@@ -45,6 +47,6 @@
   }
 
   & .comment-form__control-panel {
-    background-color: var(--color7);
+    background-color: transparent;
   }
 }

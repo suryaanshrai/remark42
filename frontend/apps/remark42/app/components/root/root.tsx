@@ -28,6 +28,7 @@ import { Button } from 'components/auth/components/button';
 import { Preloader } from 'components/preloader';
 import { Settings } from 'components/settings';
 import { AuthPanel } from 'components/auth-panel';
+import { Auth } from 'components/auth';
 import { SortPicker } from 'components/sort-picker';
 import { CommentForm } from 'components/comment-form';
 import { Thread } from 'components/thread';
@@ -92,6 +93,10 @@ const messages = defineMessages({
   pinnedComments: {
     id: 'root.pinned-comments',
     defaultMessage: 'Pinned comments',
+  },
+  signInToComment: {
+    id: 'root.signin-to-comment',
+    defaultMessage: 'Sign In to Comment',
   },
 });
 
@@ -219,6 +224,25 @@ export class Root extends Component<Props, State> {
           onBlockedUsersHide={this.onBlockedUsersHide}
           onCommentsChangeReadOnlyMode={this.props.setCommentsReadOnlyState}
         />
+        {!isSettingsVisible && (
+          <div className={clsx('root__discussion-header', styles.header)}>
+            <div className={styles.headingRow}>
+              <h2 className={styles.heading}>
+                <FormattedMessage id="root.discussion" defaultMessage="Discussion" />
+              </h2>
+              <span className={styles.count}>
+                <FormattedMessage
+                  id="root.comments-count"
+                  defaultMessage="{count, plural, one {# comment} other {# comments}}"
+                  values={{ count: this.props.info.count }}
+                />
+              </span>
+            </div>
+            {!this.props.user && (
+              <Auth pill label={this.props.intl.formatMessage(messages.signInToComment)} />
+            )}
+          </div>
+        )}
         <div className="root__main">
           {isSettingsVisible ? (
             <Settings
@@ -234,7 +258,7 @@ export class Root extends Component<Props, State> {
             />
           ) : (
             <>
-              {!isCommentsDisabled && (
+              {!isCommentsDisabled && this.props.user && (
                 <CommentForm
                   id={encodeURI(url || '')}
                   intl={this.props.intl}

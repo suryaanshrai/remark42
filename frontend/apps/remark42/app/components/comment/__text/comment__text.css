@@ -1,4 +1,8 @@
 .comment__text {
+  max-width: 60ch;
   margin-bottom: 4px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgb(var(--secondary-text-color));
   overflow: hidden;
 }

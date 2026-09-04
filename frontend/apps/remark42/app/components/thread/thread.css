@@ -3,7 +3,9 @@
 }
 
 .thread_indented {
-  margin-left: 17px;
+  /* Matches the row's own 54px avatar gutter (comment.css), so a nested
+     avatar lands at the design's indent rather than half of it. */
+  margin-left: 38px;
 }
 
 .thread_level_6 .thread_level_6 {
