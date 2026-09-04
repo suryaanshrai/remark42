@@ -4,6 +4,22 @@
   &.comment_theme_dark {
     & .comment__username {
       color: var(--color29);
+
+      /* "AUTHOR" badge next to the site owner's own comments, as in the design. */
+      &::after {
+        content: 'AUTHOR';
+        display: inline-block;
+        margin-left: 8px;
+        padding: 2px 5px;
+        vertical-align: middle;
+        font-family: var(--font-mono);
+        font-size: 8px;
+        font-weight: 400;
+        letter-spacing: 0.06em;
+        color: var(--color29);
+        border: 1px solid var(--line-color);
+        border-radius: 4px;
+      }
     }
   }
 }

@@ -28,7 +28,17 @@ import {
 
 import styles from './auth.module.css';
 
-export function Auth() {
+type Props = {
+  // Header instance (the "SIGN IN TO COMMENT" call-to-action) is a bare
+  // outlined pill with no dropdown arrow and a right-anchored dropdown, since
+  // it sits at the right edge of the Discussion header; the in-form instance
+  // (reply/edit forms, the pre-retheme main-form position) keeps the default
+  // filled button with an arrow.
+  pill?: boolean;
+  label?: string;
+};
+
+export function Auth({ pill, label }: Props) {
   const intl = useIntl();
   const telegramParamsRef = useRef<null | { bot: string; token: string }>(null);
   const emailRef = useRef('');
@@ -196,11 +206,17 @@ export function Auth() {
 
   return (
     <div className={clsx('auth', styles.root)}>
-      <Button className="auth-button" selected={isDropdownShown} onClick={handleClickSingIn} suffix={<ArrowIcon />}>
-        {intl.formatMessage(messages.signin)}
+      <Button
+        className="auth-button"
+        kind={pill ? 'pill' : undefined}
+        selected={isDropdownShown}
+        onClick={handleClickSingIn}
+        suffix={pill ? undefined : <ArrowIcon />}
+      >
+        {label ?? intl.formatMessage(messages.signin)}
       </Button>
       {isDropdownShown && (
-        <div className={clsx('auth-dropdown', styles.dropdown)} ref={ref}>
+        <div className={clsx('auth-dropdown', styles.dropdown, pill && styles.dropdownRight)} ref={ref}>
           <form className={clsx('auth-form', styles.form)} onSubmit={handleSubmit}>
             {view === 'telegram' && telegramParamsRef.current !== null ? (
               <>

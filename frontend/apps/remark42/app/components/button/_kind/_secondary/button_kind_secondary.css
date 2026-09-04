@@ -2,6 +2,10 @@
   background: var(--color6);
   color: inherit;
 
+  /* Now that the form itself is a thin hairline card rather than a heavy
+     frame, the outline is what reads this as a button. */
+  border: 1px solid var(--line-color);
+
   &:hover {
     box-shadow: inset 0 0 0 2px var(--color33);
   }

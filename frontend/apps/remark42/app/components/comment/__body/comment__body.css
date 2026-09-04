@@ -1,3 +1,6 @@
 .comment__body {
-  padding-left: 17px;
+  /* The left indent now lives on .comment itself (padding-left: 54px), shared
+     by both this and the sibling .comment__info row, so both line up under
+     the same avatar column instead of using two different indents. */
+  padding-left: 0;
 }

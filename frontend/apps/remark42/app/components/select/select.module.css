@@ -4,11 +4,20 @@
   align-items: center;
   padding: 2px;
   border-radius: 2px;
-  font-weight: 600;
+
+  /* Same mono/tracked/uppercase chrome as the timestamps and REPLY actions,
+     so the sort control reads as part of the section rather than a bare
+     browser <select>. */
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--secondary-darker-text-color));
 }
 
 .sm {
-  font-size: 14px;
+  font-size: 9.5px;
 }
 
 .rootFocused {

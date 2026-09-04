@@ -30,6 +30,17 @@
   border-radius: 6px;
 }
 
+/* The header's pill instance sits at the right edge of the section; anchored
+   left the dropdown would hang off past the viewport edge. Also softened to
+   the site's hairline-card language rather than the two-layer drop shadow. */
+.dropdownRight {
+  left: auto;
+  right: 0;
+  box-shadow: none;
+  border: 1px solid var(--line-color);
+  border-radius: 14px;
+}
+
 .title {
   margin: 0 0 12px;
   font-size: 12px;

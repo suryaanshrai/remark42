@@ -1,6 +1,8 @@
 .comment-form__field {
-  /* font-size * line-height * lines * vertical-padding */
-  --height: calc(16px * 1.4 * 4 + 10px * 2);
+  /* font-size * line-height * lines * vertical-padding. Matched to the same
+     measure as .comment__text (0.95rem / 1.65) so the input reads like the
+     comments themselves rather than a stock 16px form control. */
+  --height: calc(15px * 1.65 * 4 + 10px * 2);
 
   display: block;
   box-sizing: border-box;
@@ -9,8 +11,8 @@
   min-height: var(--height);
   padding: 10px 12px;
   margin: 0;
-  font-size: 16px;
-  line-height: 1.4;
+  font-size: 15px;
+  line-height: 1.65;
   border: 0;
   resize: none;
   overflow: hidden; /* prevent scrollbar from appearing */

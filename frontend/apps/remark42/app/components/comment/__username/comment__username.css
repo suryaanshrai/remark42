@@ -1,11 +1,12 @@
 .comment__username {
   vertical-align: middle;
 
-  /* The site sets names in its display serif at a regular weight rather than a
-     bold sans; 700 on Instrument Serif is heavier than the face is drawn for. */
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.16em;
+  /* Design reserves the display serif for the "Discussion" heading alone;
+     commenter names are set in the body face at a semibold weight instead. */
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: rgb(var(--text-color));
   text-decoration: none;
 
   &:hover {

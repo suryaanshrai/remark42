@@ -1,12 +1,53 @@
 .sortPicker {
   display: flex;
+  align-items: center;
+  gap: 6px;
   justify-content: flex-end;
   margin-top: 24px;
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--secondary-darker-text-color));
 }
 
 .moreComments {
   display: block;
   max-width: 320px;
   margin: 20px auto;
+}
+
+/* Discussion header: title + live count on the left, sign-in (or the
+   authenticated user chip) hard right — the widget's own section heading,
+   matching the design rather than the "RESPONSES" micro-label the host page
+   used to render above the iframe. */
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.headingRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: rgb(var(--text-color));
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(var(--secondary-darker-text-color));
 }
